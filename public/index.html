@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Rebalancer - Compare your investments against recommended plans and get actionable buy/sell recommendations">
+  <title>Portfolio Rebalancer | Wealth Builder 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">📊</div>
+        <span>WealthPilot</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-screen="rebalance" id="nav-rebalance">⚖️ Rebalance</button>
+        <button class="nav-tab" data-screen="holdings" id="nav-holdings">💼 My Holdings</button>
+        <button class="nav-tab" data-screen="history" id="nav-history">📜 History</button>
+        <button class="nav-tab" data-screen="edit-plan" id="nav-edit-plan">✏️ Edit Plan</button>
+      </nav>
+      <div class="client-badge">
+        <div class="client-avatar">AS</div>
+        <span class="client-name" id="client-name-badge">Amit Sharma</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ===== SCREEN 1: REBALANCE ===== -->
+    <section class="screen active" id="screen-rebalance">
+      <div class="summary-cards" id="summary-cards">
+        <!-- Filled by JS -->
+      </div>
+      
+      <div class="table-container">
+        <div class="table-header">
+          <h2 class="table-title">📋 Rebalancing Recommendations — Wealth Builder 2025</h2>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btn-save-rebalance" onclick="saveRebalancing()">
+              💾 Save Recommendation
+            </button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Fund</th>
+              <th>Current Value</th>
+              <th>Current %</th>
+              <th>Target %</th>
+              <th>Drift</th>
+              <th>Action</th>
+              <th>Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="rebalance-tbody">
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: HOLDINGS ===== -->
+    <section class="screen" id="screen-holdings">
+      <div class="total-holdings-bar" id="total-holdings-bar">
+        <!-- Filled by JS -->
+      </div>
+      <div class="holdings-grid" id="holdings-grid">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: HISTORY ===== -->
+    <section class="screen" id="screen-history">
+      <div class="table-container">
+        <div class="table-header">
+          <h2 class="table-title">📜 Rebalancing History</h2>
+          <button class="btn btn-secondary btn-small" onclick="loadHistory()">🔄 Refresh</button>
+        </div>
+        <div id="history-content">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: EDIT PLAN ===== -->
+    <section class="screen" id="screen-edit-plan">
+      <div class="edit-plan-container">
+        <div class="plan-form" id="plan-form">
+          <div class="plan-form-header">
+            <h2>✏️ Edit Recommended Plan — Wealth Builder 2025</h2>
+            <div class="total-pct-badge valid" id="total-pct-badge">100%</div>
+          </div>
+          <div id="plan-fund-rows">
+            <!-- Filled by JS -->
+          </div>
+          <div class="plan-form-footer">
+            <div class="validation-msg" id="validation-msg"></div>
+            <button class="btn btn-secondary" onclick="loadModelFunds()">↩ Reset</button>
+            <button class="btn btn-primary" id="btn-recalculate" onclick="recalculate()">🔄 Recalculate</button>
+            <button class="btn btn-success" id="btn-save-plan" onclick="savePlan()">💾 Save Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Session Details</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Filled by JS -->
+      </div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
